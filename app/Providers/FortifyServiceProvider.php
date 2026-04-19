@@ -14,20 +14,29 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Responses\LoginResponse;
 
 class FortifyServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(LoginResponse::class, function () {
+            return new class extends LoginResponse
+            {
+                public function toResponse($request)
+                {
+                    $user = Auth::user();
+
+                    if ($user && $user->hasRole('admin')) {
+                        return redirect()->intended('/admin');
+                    }
+
+                    return redirect()->intended('/');
+                }
+            };
+        });
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         Fortify::createUsersUsing(CreateNewUser::class);
@@ -60,25 +69,8 @@ class FortifyServiceProvider extends ServiceProvider
             return view('auth.two-factor-challenge');
         });
 
-        Fortify::authenticateUsing(function (Request $request) {
-            $request->validate([
-                'email' => 'required|email',
-                'password' => 'required',
-            ]);
-
-            if (Auth::attempt($request->only('email', 'password'), $request->remember)) {
-                $request->session()->regenerate();
-
-                if (Auth::user()->isAdmin()) {
-                    return redirect()->intended('/admin');
-                }
-
-                return redirect()->intended('/');
-            }
-        });
-
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username()))).'|'.$request->ip();
 
             return Limit::perMinute(5)->by($throttleKey);
         });

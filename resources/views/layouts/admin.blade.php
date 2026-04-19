@@ -8,9 +8,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .custom-bg { background-color: #E8612A; }
         .card-hover { transition: all 0.3s ease; }
         .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
         .sidebar-link { transition: all 0.2s ease; }
@@ -22,7 +22,7 @@
 <body class="bg-gray-100 min-h-screen">
     <div class="flex">
         <!-- Sidebar -->
-        <aside class="w-64 gradient-bg min-h-screen fixed left-0 top-0 z-50">
+        <aside class="w-64 custom-bg min-h-screen fixed left-0 top-0 z-50">
             <div class="p-6">
                 <div class="flex items-center space-x-2 mb-8">
                     <i class="fas fa-plane-departure text-white text-2xl"></i>
@@ -60,6 +60,10 @@
                             <p class="text-white/70 text-sm">Administrator</p>
                         </div>
                     </div>
+                    <a href="{{ route('profile.show') }}" class="flex items-center space-x-2 text-white/70 hover:text-white transition py-2 mb-2">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="w-full flex items-center space-x-2 text-white/70 hover:text-white transition py-2">

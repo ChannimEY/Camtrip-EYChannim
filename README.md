@@ -1,183 +1,224 @@
 # Cambodia Travel Explorer
 
-[![Laravel](https://img.shields.io/badge/Laravel-13.0-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
-[![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+
+[![Laravel](https://img.shields.io/badge/Laravel-13.1-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 A comprehensive travel platform for exploring the Kingdom of Cambodia. Discover beautiful destinations, plan your trips, and share your experiences with fellow travelers.
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
-- [Requirements](#-requirements)
-- [Installation](#-installation)
-- [Configuration](#-configuration)
-- [Usage](#-usage)
-- [Database Schema](#-database-schema)
-- [API Routes](#-api-routes)
-- [Project Structure](#-project-structure)
-- [Contributing](#-contributing)
-- [Security](#-security)
-- [License](#-license)
-- [Contact](#-contact)
 
 ## ✨ Features
 
 ### For Travelers
-
-- **Explore Destinations** - Browse through 500+ destinations across all 24 provinces of Cambodia
-- **Advanced Search** - Filter places by province, category, and keywords
+- **Explore Destinations** - Browse through curated destinations across Cambodia
+- **Advanced Search & Filters** - Filter by province and category
 - **Trip Planning** - Create and organize personalized trip itineraries
-- **Favorites** - Save your favorite places for easy access
-- **Reviews & Ratings** - Read and write reviews to help other travelers
-- **User Profiles** - Manage your account and track your travel history
+- **Favorites System** - Save your favorite places
+- **Reviews & Ratings** - Share your experience with 1-5 star ratings
+- **User Profiles** - Manage account and track activity
 
 ### For Administrators
-
-- **Admin Dashboard** - Comprehensive overview of platform statistics
-- **Place Management** - Add, edit, and delete destinations
-- **Image Management** - Upload and manage place images
-- **User Management** - Monitor and manage user accounts
+- **Admin Dashboard** - Platform statistics overview
+- **Place Management** - Full CRUD operations for destinations
+- **Image Management** - Upload and manage multiple place images
+- **User Management** - View and manage user accounts
 
 ### General
-
-- **Responsive Design** - Seamless experience across all devices
-- **Modern UI/UX** - Beautiful, intuitive interface with smooth animations
-- **Secure Authentication** - User registration and login with role-based access
-- **Contact System** - Easy communication with the support team
-- **About Us** - Learn about the platform and our mission
-
-## 📸 Screenshots
-
-### Home Page
-
-Discover featured destinations and start your journey.
-
-### Explore Page
-
-Browse and filter through all available destinations.
-
-### Place Details
-
-View detailed information, photos, and reviews for each destination.
-
-### Trip Planner
-
-Create and organize your perfect Cambodian adventure.
+- **Fully Responsive** - Works on all devices
+- **Modern UI** - Clean design with smooth interactions
+- **Role-Based Authentication** - Admin and user roles
+- **Image Uploads** - Multiple images per place
 
 ## 🛠 Tech Stack
 
 ### Backend
-
-- **Framework:** Laravel 13.0
-- **Language:** PHP 8.3
-- **Database:** MySQL/PostgreSQL
-- **Authentication:** Laravel Sanctum
+- **Framework:** Laravel 13.1
+- **PHP:** 8.4+
+- **Authentication:** Laravel Fortify
+- **Authorization:** Spatie Laravel Permission
+- **Database:** MySQL 
 
 ### Frontend
-
-- **CSS Framework:** Tailwind CSS 3.0
-- **JavaScript:** Vanilla JS with Vite
+- **CSS:** Tailwind CSS 3.0
+- **JavaScript:** Alpine.js 3.x (for interactivity)
 - **Icons:** Font Awesome 6.4
-- **Fonts:** Inter (Google Fonts)
-
-### Development Tools
-
-- **Package Manager:** Composer, npm
-- **Testing:** Pest PHP
-- **Code Style:** Laravel Pint
 - **Build Tool:** Vite
 
-## 📦 Requirements
 
-- PHP 8.3 or higher
-- Composer
-- Node.js 18+ and npm
-- MySQL 8.0+ or PostgreSQL 13+
-- Web server (Apache/Nginx)
-
-## 🚀 Installation
-
-### 1. Clone the Repository
+## 🚀 Quick Setup
 
 ```bash
-git clone https://github.com/yourusername/cambodia-travel-explorer.git
-cd cambodia-travel-explorer
-```
+# 1. Clone repository
+git clone https://github.com/ChannimEY/Camtrip-EYChannim.git
+cd Camtrip-EYChannim
 
-### 2. Install Dependencies
-
-```bash
-# Install PHP dependencies
+# 2. Install dependencies
 composer install
-
-# Install JavaScript dependencies
 npm install
-```
 
-### 3. Environment Setup
-
-```bash
-# Copy environment file
+# 3. Setup environment
 cp .env.example .env
-
-# Generate application key
 php artisan key:generate
-```
 
-### 4. Configure Database
+# 4. Configure database in .env file
+# (Update DB_DATABASE, DB_USERNAME, DB_PASSWORD)
 
-Edit the `.env` file and update the database credentials:
+# 5. Run migrations and seeders
+php artisan migrate --seed
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=cambodia_travel_explorer
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
-```
+# 6. Create storage symlink
+php artisan storage:link
 
-### 5. Run Migrations and Seeders
-
-```bash
-# Run database migrations
-php artisan migrate
-
-# Seed the database with sample data
-php artisan db:seed
-```
-
-### 6. Build Assets
-
-```bash
-# Build for production
+# 7. Build frontend assets
 npm run build
 
-# Or run in development mode
-npm run dev
-```
-
-### 7. Start the Server
-
-```bash
-# Start Laravel development server
-php artisan serve
-
-# Or use the development script for all services
+# 8. Start development server
 composer run dev
 ```
 
-The application will be available at `http://localhost:8000`
+Visit `http://localhost:8000`
+
+---
+
+## 📖 Detailed Installation
+
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/ChannimEY/Camtrip-EYChannim.git
+cd Camtrip-EYChannim
+```
+
+### Step 2: Install PHP Dependencies
+
+```bash
+composer install
+```
+
+This will install all required PHP packages including:
+- Laravel Framework
+- Laravel Fortify (authentication)
+- Spatie Laravel Permission (roles & permissions)
+- And other dependencies
+
+### Step 3: Install JavaScript Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Environment Configuration
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Generate the application key:
+   ```bash
+   php artisan key:generate
+   ```
+
+3. Edit `.env` file and configure your database:
+
+   ```env
+   # Application
+   APP_NAME="Cambodia Travel Explorer"
+   APP_ENV=local
+   APP_KEY=base64:your-generated-key
+   APP_DEBUG=true
+   APP_URL=http://localhost:8000
+
+   # Database
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=cambodia_travel_explorer
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   # Mail (optional - for email notifications)
+   MAIL_MAILER=smtp
+   MAIL_HOST=smtp.mailtrap.io
+   MAIL_PORT=2525
+   MAIL_USERNAME=
+   MAIL_PASSWORD=
+   MAIL_ENCRYPTION=tls
+   MAIL_FROM_ADDRESS="noreply@cambodiatravelexplorer.com"
+   ```
+
+### Step 5: Database Setup
+
+1. Create a new database (MySQL example):
+   ```sql
+   CREATE DATABASE cambodia_travel_explorer;
+   ```
+
+2. Run migrations:
+   ```bash
+   php artisan migrate
+   ```
+
+3. Seed the database with sample data:
+   ```bash
+   php artisan db:seed
+   ```
+
+   **Seeded data includes:**
+   - Admin user: `admin@example.com` / `password`
+   - Regular user: `user@example.com` / `password`
+   - 8 sample places with images
+   - Roles: admin, user
+
+### Step 6: Storage Configuration
+
+Create a symbolic link for file uploads:
+
+```bash
+php artisan storage:link
+```
+
+This creates `public/storage` → `storage/app/public`
+
+### Step 7: Build Frontend Assets
+
+**For production:**
+```bash
+npm run build
+```
+
+**For development (with hot reloading):**
+```bash
+npm run dev
+```
+
+### Step 8: Start the Application
+
+**Using Laravel's built-in server:**
+```bash
+php artisan serve
+```
+
+**Or use the all-in-one development command:**
+```bash
+composer run dev
+```
+
+This starts:
+- Laravel server on `http://localhost:8000`
+- Vite dev server with HMR
+- Queue listener
+- Log viewer (Pail)
+
+Visit: `http://localhost:8000`
+
+---
 
 ## ⚙️ Configuration
 
-### Mail Configuration
+### Mail Setup (Optional)
 
-Update the following in your `.env` file to enable email notifications:
+To enable email notifications, configure your mail driver in `.env`:
 
 ```env
 MAIL_MAILER=smtp
@@ -190,292 +231,240 @@ MAIL_FROM_ADDRESS="noreply@cambodiatravelexplorer.com"
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
-### Storage Configuration
+For testing, use [Mailtrap](https://mailtrap.io) or [MailHog](https://github.com/mailhog/MailHog).
 
-For file uploads, configure the storage link:
+### File Uploads
 
-```bash
-php artisan storage:link
-```
+Place images are stored in `storage/app/public/places/`. The storage link (`public/storage`) must exist.
 
-## 📖 Usage
+Maximum file size: 2MB per image  
+Allowed formats: JPEG, PNG, JPG, GIF
 
-### User Registration
+---
 
-1. Navigate to `/register`
-2. Fill in your details (name, email, password)
-3. Verify your email (if configured)
-4. Start exploring!
-
-### Exploring Destinations
-
-1. Visit the home page or click "Explore" in the navigation
-2. Use filters to narrow down your search
-3. Click on any destination to view details
-4. Add places to your favorites or trips
-
-### Creating a Trip
-
-1. Log in to your account
-2. Navigate to "My Trips"
-3. Click "Create New Trip"
-4. Add destinations from the explore page
-5. Organize your itinerary
-
-### Admin Access
-
-1. Register a new account
-2. Update the user's role to 'admin' in the database
-3. Access the admin dashboard at `/admin`
-
-## 🗄 Database Schema
-
-### Users Table
-
-- `id` - Primary key
-- `name` - User's full name
-- `email` - Unique email address
-- `password` - Hashed password
-- `role` - User role (user/admin)
-- `created_at` - Registration timestamp
-- `updated_at` - Last update timestamp
-
-### Places Table
-
-- `id` - Primary key
-- `name` - Place name
-- `description` - Detailed description
-- `province` - Province location
-- `category` - Place category
-- `address` - Physical address
-- `latitude` - GPS latitude
-- `longitude` - GPS longitude
-- `created_at` - Creation timestamp
-- `updated_at` - Last update timestamp
-
-### Place Images Table
-
-- `id` - Primary key
-- `place_id` - Foreign key to places
-- `image_path` - Path to image file
-- `is_primary` - Primary image flag
-- `created_at` - Creation timestamp
-
-### Reviews Table
-
-- `id` - Primary key
-- `user_id` - Foreign key to users
-- `place_id` - Foreign key to places
-- `rating` - Rating (1-5)
-- `comment` - Review text
-- `created_at` - Review timestamp
-- `updated_at` - Last update timestamp
-
-### Favorites Table
-
-- `id` - Primary key
-- `user_id` - Foreign key to users
-- `place_id` - Foreign key to places
-- `created_at` - Favorited timestamp
-
-### Trips Table
-
-- `id` - Primary key
-- `user_id` - Foreign key to users
-- `name` - Trip name
-- `description` - Trip description
-- `start_date` - Trip start date
-- `end_date` - Trip end date
-- `created_at` - Creation timestamp
-- `updated_at` - Last update timestamp
-
-### Trip Items Table
-
-- `id` - Primary key
-- `trip_id` - Foreign key to trips
-- `place_id` - Foreign key to places
-- `day_number` - Day in itinerary
-- `notes` - Additional notes
-- `created_at` - Creation timestamp
-
-## 🛣 API Routes
-
-### Public Routes
-
-| Method | URI               | Name           | Description          |
-| ------ | ----------------- | -------------- | -------------------- |
-| GET    | `/`               | home           | Home page            |
-| GET    | `/explore`        | explore        | Explore destinations |
-| GET    | `/places/{place}` | places.show    | View place details   |
-| GET    | `/about`          | about          | About us page        |
-| GET    | `/contact`        | contact        | Contact page         |
-| POST   | `/contact`        | contact.submit | Submit contact form  |
-
-### Authentication Routes
-
-| Method | URI         | Name     | Description          |
-| ------ | ----------- | -------- | -------------------- |
-| GET    | `/login`    | login    | Login page           |
-| POST   | `/login`    | -        | Process login        |
-| GET    | `/register` | register | Registration page    |
-| POST   | `/register` | -        | Process registration |
-| POST   | `/logout`   | logout   | Logout user          |
-
-### Protected Routes (Authenticated Users)
-
-| Method | URI                                | Name               | Description            |
-| ------ | ---------------------------------- | ------------------ | ---------------------- |
-| GET    | `/favorites`                       | favorites.index    | View favorites         |
-| POST   | `/favorites/{place}`               | favorites.toggle   | Toggle favorite        |
-| POST   | `/places/{place}/reviews`          | reviews.store      | Add review             |
-| DELETE | `/places/{place}/reviews/{review}` | reviews.destroy    | Delete review          |
-| GET    | `/trips`                           | trips.index        | View trips             |
-| POST   | `/trips`                           | trips.store        | Create trip            |
-| GET    | `/trips/{trip}`                    | trips.show         | View trip details      |
-| DELETE | `/trips/{trip}`                    | trips.destroy      | Delete trip            |
-| POST   | `/trips/{trip}/items`              | trips.items.add    | Add place to trip      |
-| DELETE | `/trips/{trip}/items/{item}`       | trips.items.remove | Remove place from trip |
-
-### Admin Routes
-
-| Method | URI                          | Name                | Description       |
-| ------ | ---------------------------- | ------------------- | ----------------- |
-| GET    | `/admin`                     | admin.dashboard     | Admin dashboard   |
-| GET    | `/admin/places`              | admin.places        | Manage places     |
-| GET    | `/admin/places/create`       | admin.places.create | Create place form |
-| POST   | `/admin/places`              | admin.places.store  | Store new place   |
-| GET    | `/admin/places/{place}/edit` | admin.places.edit   | Edit place form   |
-| PUT    | `/admin/places/{place}`      | admin.places.update | Update place      |
-| DELETE | `/admin/places/{place}`      | admin.places.delete | Delete place      |
-| DELETE | `/admin/images/{image}`      | admin.images.delete | Delete image      |
-
-## 📁 Project Structure
-
-```
-cambodia-travel-explorer/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── AdminController.php
-│   │   │   ├── AuthController.php
-│   │   │   ├── FavoriteController.php
-│   │   │   ├── HomeController.php
-│   │   │   ├── ReviewController.php
-│   │   │   └── TripController.php
-│   │   └── Middleware/
-│   │       └── AdminMiddleware.php
-│   ├── Models/
-│   │   ├── Favorite.php
-│   │   ├── Place.php
-│   │   ├── PlaceImage.php
-│   │   ├── Review.php
-│   │   ├── Trip.php
-│   │   ├── TripItem.php
-│   │   └── User.php
-│   └── Providers/
-│       └── AppServiceProvider.php
-├── database/
-│   ├── factories/
-│   ├── migrations/
-│   └── seeders/
-├── resources/
-│   ├── css/
-│   ├── js/
-│   └── views/
-│       ├── admin/
-│       ├── auth/
-│       ├── favorites/
-│       ├── layouts/
-│       ├── places/
-│       ├── trips/
-│       ├── about.blade.php
-│       ├── contact.blade.php
-│       └── home.blade.php
-├── routes/
-│   └── web.php
-├── public/
-│   └── images/
-├── tests/
-├── composer.json
-├── package.json
-├── vite.config.js
-└── README.md
-```
-
-## 🤝 Contributing
-
-We welcome contributions from the community! Here's how you can help:
+## 📖 Usage Guide
 
 ### Getting Started
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. **Register** - Create a new account at `/register`
+2. **Login** - Use your credentials at `/login`
+3. **Explore** - Browse destinations on the home page or `/explore`
+4. **Search & Filter** - Use province and category filters
+5. **View Details** - Click any place to see full info, photos, reviews
+6. **Add to Favorites** - Heart icon on any place
+7. **Create Trips** - Organize places into itineraries
 
-### Development Guidelines
+### User Dashboard (Profile)
 
-- Follow PSR-12 coding standards
-- Write meaningful commit messages
-- Add tests for new features
-- Update documentation as needed
-- Ensure all tests pass before submitting
+Access your profile at `/profile`:
 
-### Reporting Issues
+- View your statistics (favorites, reviews, trips count)
+- Edit your name and email
+- See recent activity (recent reviews)
+- Quick links to favorites and trips
+- Logout button
 
-- Use the GitHub issue tracker
-- Provide detailed reproduction steps
-- Include error messages and screenshots
-- Specify your environment (PHP version, OS, etc.)
+### Favorites
+
+- Visit `/favorites` to see all saved places
+- Click the heart icon on any place card to toggle favorite status
+
+### Trips
+
+1. Go to `/trips`
+2. Click "Create New Trip"
+3. Add places from the explore page (click "Add to Trip")
+4. Organize your itinerary with notes
+
+### Reviews
+
+- Must be logged in to write reviews
+- Rate 1-5 stars and optionally add a comment
+- Delete your own reviews anytime
+
+---
+
+## 🔐 Admin Access
+
+### Default Admin Credentials
+
+After running `php artisan db:seed`:
+
+```
+Email: admin@example.com
+Password: password
+```
+
+**Important:** Change the admin password after first login!
+
+### Admin Dashboard Features
+
+Access at `/admin`:
+
+1. **Dashboard Overview**
+   - Total users count
+   - Total places count
+   - Total reviews count
+   - Top 5 popular places
+
+2. **Manage Places** (`/admin/places`)
+   - Create new places (with multiple image uploads)
+   - Edit existing places (name, description, location, category)
+   - Delete places (cascades to images)
+   - Delete individual images
+
+3. **Manage Users** (`/admin/users`)
+   - View all registered users
+   - Edit user name, email, and role
+   - Delete non-admin users
+
+### Creating Additional Admins
+
+1. Go to `/admin/users`
+2. Click edit on any user
+3. Change role to "Admin"
+4. Save
+
+The user now has full admin access.
+
+---
+
+## 🗄️ Database Schema
+
+### Tables
+
+- **users** - User accounts (with Spatie roles)
+- **places** - Destinations
+- **place_images** - Multiple images per place
+- **reviews** - User reviews with ratings
+- **favorites** - Saved places by users
+- **trips** - User trip itineraries
+- **trip_items** - Places within trips
+- **model_has_roles** - Spatie permissions (many-to-many)
+- **roles** - Spatie role definitions
+- **permissions** - Spatie permission definitions
+- **model_has_permissions** - Spatie permission assignments
+
+### Key Relationships
+
+- User has many Reviews, Favorites, Trips
+- Place has many Images, Reviews, Favorites, TripItems
+- Trip belongs to User, has many TripItems
+- TripItem belongs to Trip and Place
+
+---
+
+## 🎨 UI Components
+
+### Navigation
+- **Desktop:** Top navbar with dropdown user menu
+- **Mobile:** Hamburger menu with full navigation
+
+### Dropdown User Menu
+- Click username to reveal options
+- Smooth Alpine.js animations
+- Shows user initials, name, role
+- Links: Profile, Favorites, Trips, Admin (if applicable), Logout
+
+### Profile Page (`/profile`)
+- Header card with avatar and stats
+- Editable profile form (name, email)
+- Activity feed
+- Quick action cards
+
+### Admin Panel (`/admin`)
+- Full-width sidebar
+- Dashboard with statistics cards
+- Data tables with pagination
+- CRUD forms for places and users
+- Image preview and management
+
+---
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**1. "Class 'ProfileController' does not exist"**
+```bash
+composer dump-autoload
+php artisan cache:clear
+```
+
+**2. Storage link missing / images not showing**
+```bash
+php artisan storage:link
+```
+Ensure `public/storage` exists and points to `storage/app/public`
+
+**3. Permission denied when uploading images**
+```bash
+chmod -R 775 storage/app/public
+```
+
+**4. Cache issues**
+```bash
+php artisan optimize:clear
+php artisan view:clear
+php artisan route:clear
+php artisan config:clear
+```
+
+**5. Migration fails (table already exists)**
+```bash
+php artisan migrate:fresh --seed
+# WARNING: This drops all tables and reseeds
+```
+
+**6. Dropdown menu not working**
+- Ensure Alpine.js is loaded (check browser console)
+- Verify no JavaScript errors in console
+- Clear view cache: `php artisan view:clear`
+
+**7. Admin redirect not working**
+- Verify admin user has `admin` role in database:
+  ```sql
+  SELECT * FROM model_has_roles WHERE model_id = 1;
+  ```
+- Check `FortifyServiceProvider` is registered in `bootstrap/providers.php`
+
+---
+
 
 ## 🔒 Security
 
-If you discover any security vulnerabilities, please email security@cambodiatravelexplorer.com instead of using the issue tracker.
-
-### Security Features
-
+### Features
 - CSRF protection on all forms
 - SQL injection prevention via Eloquent ORM
-- XSS protection via Blade templating
-- Password hashing using bcrypt
-- Role-based access control
+- XSS protection through Blade templating
+- Bcrypt password hashing
+- Role-based access control (Spatie Permission)
 - Input validation and sanitization
 
-## 📄 License
+---
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 📞 Contact
 
 ### Project Maintainer
-
 - **Name:** EY Channim
 - **Email:** channimey1@gmail.com
 - **GitHub:** [@ChannimEY](https://github.com/ChannimEY)
 
-### Support
-
-- **Email:** support@cambodiatravelexplorer.com
-- **Website:** [cambodiatravelexplorer.com](https://cambodiatravelexplorer.com)
-
-### Social Media
-
-- **Facebook:** [Cambodia Travel Explorer](https://facebook.com/cambodiatravelexplorer)
-- **Twitter:** [@CamTravelExp](https://twitter.com/CamTravelExp)
-- **Instagram:** [@cambodiatravelexplorer](https://instagram.com/cambodiatravelexplorer)
+---
 
 ## 🙏 Acknowledgments
 
-- Laravel Framework for the robust backend foundation
-- Tailwind CSS for the beautiful, responsive design
-- Font Awesome for the comprehensive icon library
-- All contributors who have helped shape this project
-- The beautiful Kingdom of Cambodia for inspiration
+- **Laravel Framework** - Exceptional PHP framework
+- **Tailwind CSS** - Beautiful, fast styling
+- **Font Awesome** - Comprehensive icon library
+- **Alpine.js** - Lightweight interactivity
+- **Spatie** - Excellent Laravel packages
+- **The Kingdom of Cambodia** - Beautiful inspiration
 
 ---
 
-<p align="center">
+<div align="center">
 Made with ❤️ in Cambodia<br>
 © 2026 Cambodia Travel Explorer. All rights reserved.
-</p>
+</div>

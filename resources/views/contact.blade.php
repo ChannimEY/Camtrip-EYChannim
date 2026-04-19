@@ -34,7 +34,7 @@
                     <div>
                         <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
                         <input type="text" name="name" id="name" value="{{ old('name') }}" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition @error('name') border-red-500 @enderror">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition @error('name') border-red-500 @enderror">
                         @error('name')
                             <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
@@ -43,7 +43,7 @@
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                         <input type="email" name="email" id="email" value="{{ old('email') }}" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition @error('email') border-red-500 @enderror">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition @error('email') border-red-500 @enderror">
                         @error('email')
                             <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
@@ -52,7 +52,7 @@
                     <div>
                         <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
                         <input type="text" name="subject" id="subject" value="{{ old('subject') }}" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition @error('subject') border-red-500 @enderror">
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition @error('subject') border-red-500 @enderror">
                         @error('subject')
                             <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
@@ -61,14 +61,14 @@
                     <div>
                         <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
                         <textarea name="message" id="message" rows="5" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
                         @error('message')
                             <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <button type="submit" 
-                        class="w-full gradient-bg text-white py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition transform hover:scale-105">
+                        class="w-full custom-bg text-white py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition transform hover:scale-105">
                         <i class="fas fa-paper-plane mr-2"></i> Send Message
                     </button>
                 </div>
@@ -82,7 +82,7 @@
                 <h2 class="text-2xl font-bold text-gray-900 mb-6">Get in Touch</h2>
                 <div class="space-y-6">
                     <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-12 h-12 custom-bg rounded-full flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-map-marker-alt text-white text-xl"></i>
                         </div>
                         <div>
@@ -92,7 +92,7 @@
                     </div>
 
                     <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-12 h-12 custom-bg rounded-full flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-phone text-white text-xl"></i>
                         </div>
                         <div>
@@ -103,7 +103,7 @@
                     </div>
 
                     <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-12 h-12 custom-bg rounded-full flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-envelope text-white text-xl"></i>
                         </div>
                         <div>
@@ -114,7 +114,7 @@
                     </div>
 
                     <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
+                        <div class="w-12 h-12 custom-bg rounded-full flex items-center justify-center flex-shrink-0">
                             <i class="fas fa-clock text-white text-xl"></i>
                         </div>
                         <div>
@@ -148,12 +148,12 @@
             </div>
 
             <!-- Map Section -->
-            <div class="bg-white rounded-2xl shadow-lg p-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8 z-0">
                 <h2 class="text-2xl font-bold text-gray-900 mb-6">Our Location</h2>
                 <div id="map" class="rounded-lg overflow-hidden"></div>
                 <div class="mt-4 flex items-center justify-center space-x-4">
                     <a href="https://www.openstreetmap.org/?mlat=11.5564&mlon=104.9282#map=13/11.5564/104.9282" target="_blank" 
-                        class="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium">
+                        class="inline-flex items-center text-orange-600 hover:text-purple-700 font-medium">
                         <i class="fas fa-external-link-alt mr-2"></i> View Larger Map
                     </a>
                 </div>
@@ -167,28 +167,28 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white rounded-xl shadow-lg p-6">
                 <h3 class="font-semibold text-gray-900 mb-2">
-                    <i class="fas fa-question-circle text-purple-600 mr-2"></i>
+                    <i class="fas fa-question-circle text-orange-600 mr-2"></i>
                     How do I create a trip itinerary?
                 </h3>
                 <p class="text-gray-600">Simply register for an account, explore our destinations, and click "Add to Trip" on any place you'd like to visit. You can organize your trip by day and share it with friends.</p>
             </div>
             <div class="bg-white rounded-xl shadow-lg p-6">
                 <h3 class="font-semibold text-gray-900 mb-2">
-                    <i class="fas fa-question-circle text-purple-600 mr-2"></i>
+                    <i class="fas fa-question-circle text-orange-600 mr-2"></i>
                     Is the platform free to use?
                 </h3>
                 <p class="text-gray-600">Yes! Cambodia Travel Explorer is completely free for travelers. We believe everyone should have access to quality travel information about Cambodia.</p>
             </div>
             <div class="bg-white rounded-xl shadow-lg p-6">
                 <h3 class="font-semibold text-gray-900 mb-2">
-                    <i class="fas fa-question-circle text-purple-600 mr-2"></i>
+                    <i class="fas fa-question-circle text-orange-600 mr-2"></i>
                     How can I contribute content?
                 </h3>
                 <p class="text-gray-600">You can contribute by leaving reviews on places you've visited. If you're interested in becoming a content contributor, please contact us through this form.</p>
             </div>
             <div class="bg-white rounded-xl shadow-lg p-6">
                 <h3 class="font-semibold text-gray-900 mb-2">
-                    <i class="fas fa-question-circle text-purple-600 mr-2"></i>
+                    <i class="fas fa-question-circle text-orange-600 mr-2"></i>
                     Do you offer travel packages?
                 </h3>
                 <p class="text-gray-600">We currently focus on providing information and trip planning tools. For travel packages, we recommend contacting local tour operators listed on our platform.</p>

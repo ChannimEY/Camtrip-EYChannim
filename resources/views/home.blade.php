@@ -8,7 +8,7 @@
     :root {
         --cream: #F5F0E8;
         --warm-white: #FDFAF4;
-        --orange: #E8622A;
+        --orange: #E8612A;
         --dark: #1A1A1A;
         --gray: #6B6B6B;
         --light-gray: #E8E3D8;
@@ -17,11 +17,11 @@
 
     body, .home-page {
         background-color: var(--warm-white);
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         color: var(--dark);
     }
 
-    .font-display { font-family: 'Playfair Display', serif; }
+    .font-display { font-family: 'Poppins', sans-serif; }
 
     /* ── HERO ── */
     .hero-section {
@@ -49,7 +49,7 @@
     }
     .hero-tag span { width:6px; height:6px; background:var(--orange); border-radius:50%; display:inline-block; }
     .hero-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: clamp(2.8rem, 5vw, 4.2rem);
         font-weight: 900;
         line-height: 1.1;
@@ -129,7 +129,7 @@
         text-align: center;
         min-width: 100px;
     }
-    .hero-img-badge .num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); display: block; }
+    .hero-img-badge .num { font-family: 'Poppins', serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); display: block; }
     .hero-img-badge .lbl { font-size: 0.72rem; color: var(--gray); font-weight: 500; }
     .hero-plane {
         position: absolute;
@@ -161,7 +161,7 @@
     }
     .stat-item:last-child { border-right: none; }
     .stat-item:hover { background: #252525; }
-    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: #fff; display: block; }
+    .stat-num { font-family: 'Poppins', serif; font-size: 2.2rem; font-weight: 700; color: #fff; display: block; }
     .stat-lbl { font-size: 0.82rem; color: #888; font-weight: 400; margin-top: 4px; }
 
     /* ── SECTION HEADER ── */
@@ -180,7 +180,7 @@
         margin-bottom: 6px;
     }
     .section-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: 2.2rem;
         font-weight: 700;
         color: var(--dark);
@@ -267,7 +267,7 @@
         margin-bottom: 4px;
     }
     .dest-card-name {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: 1.05rem;
         font-weight: 700;
         color: var(--dark);
@@ -350,7 +350,7 @@
         margin-bottom: 10px;
     }
     .featured-big-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: 1.6rem;
         font-weight: 700;
         color: #fff;
@@ -377,7 +377,7 @@
     .featured-small-img-placeholder { width: 110px; height: 90px; background: var(--light-gray); display: flex; align-items: center; justify-content: center; }
     .featured-small-body { padding: 0.8rem 1rem 0.8rem 0; }
     .featured-small-cat { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange); margin-bottom: 3px; }
-    .featured-small-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 4px; }
+    .featured-small-name { font-family: 'Poppins', serif; font-size: 0.95rem; font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 4px; }
     .featured-small-loc { font-size: 0.75rem; color: var(--gray); display: flex; align-items: center; gap: 4px; }
 
     /* ── CATEGORIES ── */
@@ -431,7 +431,7 @@
     }
     .reviewer-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
     .reviewer-loc { font-size: 0.75rem; color: var(--gray); }
-    .review-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .review-title { font-family: 'Poppins', serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
     .review-body { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
 
     .highlight-visual { position: relative; border-radius: 20px; overflow: hidden; height: 340px; }
@@ -460,7 +460,7 @@
         color: #fff;
     }
     .highlight-caption p { font-size: 0.85rem; opacity: 0.85; }
-    .highlight-caption strong { font-family: 'Playfair Display', serif; font-size: 1rem; display: block; }
+    .highlight-caption strong { font-family: 'Poppins', serif; font-size: 1rem; display: block; }
 
     /* ── NEWSLETTER ── */
     .newsletter-section {
@@ -498,7 +498,7 @@
         max-width: 580px;
     }
     .newsletter-content h2 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: 2.2rem;
         font-weight: 700;
         color: #fff;
@@ -513,7 +513,7 @@
         border: none;
         outline: none;
         font-size: 0.9rem;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
     }
     .newsletter-form button {
         background: var(--orange);
@@ -523,7 +523,7 @@
         font-weight: 600;
         font-size: 0.9rem;
         cursor: pointer;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         transition: background 0.2s;
     }
     .newsletter-form button:hover { background: #cf5220; }
@@ -542,14 +542,14 @@
     }
     .tip-card:hover { box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
     .tip-num {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Poppins', serif;
         font-size: 3rem;
         font-weight: 900;
         color: var(--light-gray);
         line-height: 1;
         margin-bottom: 0.5rem;
     }
-    .tip-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .tip-title { font-family: 'Poppins', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
     .tip-body { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
 
     /* ── CTA ── */
@@ -560,7 +560,7 @@
         text-align: center;
         margin-bottom: 3rem;
     }
-    .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .cta-section h2 { font-family: 'Poppins', serif; font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
     .cta-section p { color: #888; max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
 
     /* ── DIVIDER ── */

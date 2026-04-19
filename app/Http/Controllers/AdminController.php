@@ -25,6 +25,7 @@ class AdminController extends Controller
     public function places()
     {
         $places = Place::with('images')->latest()->paginate(10);
+
         return view('admin.places.index', compact('places'));
     }
 
@@ -41,13 +42,11 @@ class AdminController extends Controller
             'location' => 'required|string|max:255',
             'province' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'latitude' => 'nullable|numeric',
-            'longitude' => 'nullable|numeric',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $place = Place::create($request->only([
-            'name', 'description', 'location', 'province', 'category', 'latitude', 'longitude'
+            'name', 'description', 'location', 'province', 'category',
         ]));
 
         if ($request->hasFile('images')) {
@@ -73,13 +72,11 @@ class AdminController extends Controller
             'location' => 'required|string|max:255',
             'province' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'latitude' => 'nullable|numeric',
-            'longitude' => 'nullable|numeric',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $place->update($request->only([
-            'name', 'description', 'location', 'province', 'category', 'latitude', 'longitude'
+            'name', 'description', 'location', 'province', 'category',
         ]));
 
         if ($request->hasFile('images')) {
@@ -113,6 +110,7 @@ class AdminController extends Controller
     public function users()
     {
         $users = User::latest()->paginate(10);
+
         return view('admin.users.index', compact('users'));
     }
 
@@ -125,11 +123,12 @@ class AdminController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
             'role' => 'required|in:user,admin',
         ]);
 
         $user->update($request->only(['name', 'email', 'role']));
+        $user->syncRoles([$request->role]);
 
         return redirect()->route('admin.users')->with('success', 'User updated successfully');
     }

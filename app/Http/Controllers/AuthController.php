@@ -21,6 +21,22 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
+        // Hardcoded admin login
+        if ($request->email === 'admin' && $request->password === 'admin123') {
+            $admin = User::firstOrCreate(
+                ['email' => 'admin@cambodiatravel.com'],
+                [
+                    'name' => 'Administrator',
+                    'password' => Hash::make('admin123'),
+                    'role' => 'admin',
+                ]
+            );
+            Auth::login($admin);
+            $request->session()->regenerate();
+
+            return redirect()->intended('/admin');
+        }
+
         if (Auth::attempt($request->only('email', 'password'), $request->remember)) {
             $request->session()->regenerate();
 
@@ -55,6 +71,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => 'user',
         ]);
+        $user->assignRole('user');
 
         Auth::login($user);
 

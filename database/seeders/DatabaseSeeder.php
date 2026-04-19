@@ -7,26 +7,33 @@ use App\Models\PlaceImage;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create admin user
-        User::create([
+        // Create roles if they don't exist
+        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $userRole = Role::firstOrCreate(['name' => 'user', 'guard_name' => 'web']);
+
+        // Create admin user with Spatie role
+        $admin = User::create([
             'name' => 'Admin User',
             'email' => 'admin@example.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
         ]);
+        $admin->assignRole('admin');
 
-        // Create regular user
-        User::create([
+        // Create regular user with Spatie role
+        $user = User::create([
             'name' => 'John Doe',
             'email' => 'user@example.com',
             'password' => Hash::make('password'),
             'role' => 'user',
         ]);
+        $user->assignRole('user');
 
         // Create sample places
         $places = [
@@ -106,7 +113,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($places as $placeData) {
             $place = Place::create($placeData);
-            
+
             // Add sample images
             PlaceImage::create([
                 'place_id' => $place->id,
