@@ -20,8 +20,8 @@ class DatabaseSeeder extends Seeder
         // Create admin user with Spatie role
         $admin = User::create([
             'name' => 'Admin User',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
+            'email' => 'admin123@gmail.com',
+            'password' => Hash::make('admin123'),
             'role' => 'admin',
         ]);
         $admin->assignRole('admin');
@@ -29,8 +29,8 @@ class DatabaseSeeder extends Seeder
         // Create regular user with Spatie role
         $user = User::create([
             'name' => 'John Doe',
-            'email' => 'user@example.com',
-            'password' => Hash::make('password'),
+            'email' => 'user123@gmail.com',
+            'password' => Hash::make('user123'),
             'role' => 'user',
         ]);
         $user->assignRole('user');
@@ -45,6 +45,10 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Temple',
                 'latitude' => 13.4125,
                 'longitude' => 103.8670,
+                'images' => [
+                    'https://cdn.getyourguide.com/img/tour/83cd87c67c896dc94712b6b63d185a1064efb5d7bc9c17e4f95c572b142d518a.jpeg/145.jpg',
+                   
+                ],
             ],
             [
                 'name' => 'Bayon Temple',
@@ -54,6 +58,10 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Temple',
                 'latitude' => 13.4418,
                 'longitude' => 103.8588,
+                'images' => [
+                    'https://smarthistory.org/wp-content/uploads/2021/05/Prasat_Bayon_2014-scaled.jpg',
+                  
+                ],
             ],
             [
                 'name' => 'Ta Prohm',
@@ -63,24 +71,36 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Temple',
                 'latitude' => 13.4350,
                 'longitude' => 103.8891,
+                'images' => [
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrD7CKDLAbSOIfmpFJQ0jIzF1ptAORu0G1pQ&s',
+                    
+                ],
             ],
             [
                 'name' => 'Royal Palace',
-                'description' => 'The Royal Palace in Phnom Penh, Cambodia, is a complex of buildings which serves as the royal residence of the King of Cambodia. Its full name in Khmer is the Preah Barom Reachea Vaeng Chaktomuk.',
+                'description' => 'The Royal Palace in Phnom Penh, Cambodia is a complex of buildings which serves as the royal residence of the King of Cambodia. Its full name in Khmer is the Preah Barom Reachea Vaeng Chaktomuk.',
                 'location' => 'Phnom Penh',
                 'province' => 'Phnom Penh',
                 'category' => 'Historical',
                 'latitude' => 11.5625,
                 'longitude' => 104.9300,
+                'images' => [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/e4/ce/b1/20171006-093816-01-largejpg.jpg?w=900&h=-1&s=1',
+               
+                ],
             ],
             [
                 'name' => 'Sihanoukville Beach',
-                'description' => 'Sihanoukville, also known as Kampong Som, is a coastal city in Cambodia and the capital of Sihanoukville Province, at the tip of an elevated peninsula in the country\'s south-west on the Gulf of Thailand.',
+                'description' => 'Sihanoukville, also known as Kampong Som is a coastal city in Cambodia and the capital of Sihanoukville Province, at the tip of an elevated peninsula in the country\'s south-west on the Gulf of Thailand.',
                 'location' => 'Sihanoukville',
                 'province' => 'Sihanoukville Province',
                 'category' => 'Beach',
                 'latitude' => 10.6276,
                 'longitude' => 103.5222,
+                'images' => [
+                  
+                    'https://visitlocaltravel.com/blog/wp-content/uploads/2024/01/Sokha-Beach-Sihanoukville-3.png',
+                ],
             ],
             [
                 'name' => 'Bokor Mountain',
@@ -90,6 +110,10 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Mountain',
                 'latitude' => 10.6167,
                 'longitude' => 104.0333,
+                'images' => [
+                    'https://lirp.cdn-website.com/6877c107/dms3rep/multi/opt/13-640w.jpg',
+                    
+                ],
             ],
             [
                 'name' => 'Tonle Sap Lake',
@@ -99,6 +123,10 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Nature',
                 'latitude' => 12.8333,
                 'longitude' => 104.0833,
+                'images' => [
+                    'https://topmekongcruises.com/uploads/tonle_sap_4.jpg',
+                   
+                ],
             ],
             [
                 'name' => 'Koh Rong Island',
@@ -108,17 +136,26 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Beach',
                 'latitude' => 10.7167,
                 'longitude' => 103.2833,
+                'images' => [
+                    'https://thebettercambodia.com/wp-content/uploads/2025/05/Koh-Rong-Island-Sihanoukville-860x484.jpg',
+                    
+                ],
             ],
         ];
 
         foreach ($places as $placeData) {
+            $images = $placeData['images'] ?? ['https://img.freepik.com/free-vector/grey-location-pin_78370-8222.jpg?semt=ais_hybrid&w=740&q=80'];
+            unset($placeData['images']);
+
             $place = Place::create($placeData);
 
             // Add sample images
-            PlaceImage::create([
-                'place_id' => $place->id,
-                'image_url' => 'https://images.unsplash.com/photo-1569060716075-c733af0d7b9e?w=800',
-            ]);
+            foreach ($images as $imageUrl) {
+                PlaceImage::create([
+                    'place_id' => $place->id,
+                    'image_url' => $imageUrl,
+                ]);
+            }
         }
     }
 }

@@ -165,8 +165,8 @@ npm install
    ```
 
    **Seeded data includes:**
-   - Admin user: `admin@example.com` / `password`
-   - Regular user: `user@example.com` / `password`
+   - Admin user: `admin123@gmail.com` / `admin123`
+   - Regular user: `user123@gmail.com` / `user123`
    - 8 sample places with images
    - Roles: admin, user
 
@@ -291,8 +291,8 @@ Access your profile at `/profile`:
 After running `php artisan db:seed`:
 
 ```
-Email: admin@example.com
-Password: password
+Email: admin123@gmail.com
+Password: admin123
 ```
 
 **Important:** Change the admin password after first login!
@@ -378,68 +378,6 @@ The user now has full admin access.
 - Data tables with pagination
 - CRUD forms for places and users
 - Image preview and management
-
----
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**1. "Class 'ProfileController' does not exist"**
-```bash
-composer dump-autoload
-php artisan cache:clear
-```
-
-**2. Storage link missing / images not showing**
-```bash
-php artisan storage:link
-```
-Ensure `public/storage` exists and points to `storage/app/public`
-
-**3. Permission denied when uploading images**
-```bash
-chmod -R 775 storage/app/public
-```
-
-**4. Cache issues**
-```bash
-php artisan optimize:clear
-php artisan view:clear
-php artisan route:clear
-php artisan config:clear
-```
-
-**5. Migration fails (table already exists)**
-```bash
-php artisan migrate:fresh --seed
-# WARNING: This drops all tables and reseeds
-```
-
-**6. Dropdown menu not working**
-- Ensure Alpine.js is loaded (check browser console)
-- Verify no JavaScript errors in console
-- Clear view cache: `php artisan view:clear`
-
-**7. Admin redirect not working**
-- Verify admin user has `admin` role in database:
-  ```sql
-  SELECT * FROM model_has_roles WHERE model_id = 1;
-  ```
-- Check `FortifyServiceProvider` is registered in `bootstrap/providers.php`
-
----
-
-
-## 🔒 Security
-
-### Features
-- CSRF protection on all forms
-- SQL injection prevention via Eloquent ORM
-- XSS protection through Blade templating
-- Bcrypt password hashing
-- Role-based access control (Spatie Permission)
-- Input validation and sanitization
 
 ---
 

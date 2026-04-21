@@ -76,13 +76,11 @@
                         @foreach($place->images as $image)
                             <div class="relative group">
                                 <img src="{{ $image->image_url }}" alt="{{ $place->name }}" class="w-full h-24 object-cover rounded-lg">
-                                <form action="{{ route('admin.images.delete', $image) }}" method="POST" class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-lg">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-white hover:text-red-400" onclick="return confirm('Delete this image?')">
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-lg">
+                                    <button type="button" class="text-white hover:text-red-400" onclick="deleteImage({{ $image->id }})">
                                         <i class="fas fa-trash text-xl"></i>
                                     </button>
-                                </form>
+                                </div>
                             </div>
                         @endforeach
                     </div>
@@ -136,6 +134,29 @@
             reader.readAsDataURL(file);
         });
     });
+
+    function deleteImage(imageId) {
+        if (!confirm('Delete this image?')) return;
+        
+        fetch(`/admin/images/${imageId}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Failed to delete image');
+            }
+        })
+        .catch(error => {
+            alert('Error deleting image');
+        });
+    }
 </script>
 @endsection
 @endsection

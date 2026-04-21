@@ -45,6 +45,14 @@
                         @error('email')
                             <p class="mt-2 text-base text-red-500">{{ $message }}</p>
                         @enderror
+
+                        @error('password')
+                            <p class="mt-2 text-base text-red-500">{{ $message }}</p>
+                        @enderror
+
+                        @if($errors->has('error'))
+                            <p class="mt-2 text-base text-red-500">{{ $errors->first('error') }}</p>
+                        @endif
                     </div>
 
                     <div>
@@ -57,9 +65,6 @@
                                 class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition text-lg @error('password') border-red-500 @enderror"
                                 placeholder="Enter your password">
                         </div>
-                        @error('password')
-                            <p class="mt-2 text-base text-red-500">{{ $message }}</p>
-                        @enderror
                     </div>
 
                     <div class="flex items-center justify-between">

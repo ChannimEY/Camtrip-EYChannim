@@ -42,11 +42,13 @@ class AdminController extends Controller
             'location' => 'required|string|max:255',
             'province' => 'required|string|max:255',
             'category' => 'required|string|max:255',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $place = Place::create($request->only([
-            'name', 'description', 'location', 'province', 'category',
+            'name', 'description', 'location', 'province', 'category', 'latitude', 'longitude',
         ]));
 
         if ($request->hasFile('images')) {
@@ -72,11 +74,13 @@ class AdminController extends Controller
             'location' => 'required|string|max:255',
             'province' => 'required|string|max:255',
             'category' => 'required|string|max:255',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $place->update($request->only([
-            'name', 'description', 'location', 'province', 'category',
+            'name', 'description', 'location', 'province', 'category', 'latitude', 'longitude',
         ]));
 
         if ($request->hasFile('images')) {
@@ -103,6 +107,10 @@ class AdminController extends Controller
     {
         Storage::delete(str_replace('/storage', 'public', $image->image_url));
         $image->delete();
+
+        if (request()->expectsJson()) {
+            return response()->json(['success' => true, 'message' => 'Image deleted successfully']);
+        }
 
         return back()->with('success', 'Image deleted successfully');
     }
