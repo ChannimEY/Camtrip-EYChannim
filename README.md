@@ -381,6 +381,28 @@ The user now has full admin access.
 
 ---
 
+## 🔧 Troubleshooting
+
+### Images not displaying after cloning
+
+If newly uploaded place images don't show up, check if the storage symlink exists:
+
+```bash
+# Check if symlink exists
+ls -la public/storage
+
+# If missing, create it
+php artisan storage:link
+```
+
+This is required because the symlink is not committed to git (it's in `.gitignore`).
+
+### Common issues:
+- **Images not loading** - Run `php artisan storage:link`
+- **404 on images** - Check `public/storage` symlink exists
+- **Images work locally but not after deployment** - Ensure storage link is created on server
+
+---
 
 ## 📞 Contact
 
